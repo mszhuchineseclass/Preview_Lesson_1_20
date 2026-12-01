@@ -1,0 +1,194 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Integrated Chinese · Lesson 3 Dialogue 1</title><style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#243e36;font:17px/1.55 system-ui,sans-serif}main,header,footer{max-width:840px;margin:auto;padding:18px 22px}header{border-bottom:1px solid #ccd6c8}h1{font:clamp(2.2rem,6vw,3.8rem)/1.05 Georgia,serif;margin:12px 0 18px}h2{font-size:1.4rem;margin:0 0 12px}section,details{background:#fff;border:1px solid #ccd6c8;border-radius:14px;padding:clamp(16px,4vw,30px);margin:16px 0}.tag,small{color:#596b60}button,input,select{font:inherit;padding:8px 12px;border:1px solid #869a8b;border-radius:7px}button,summary{cursor:pointer}button{color:#234739;background:white;margin:4px 4px 4px 0}button.primary{background:#225840;color:white}button:disabled{opacity:.48;cursor:default}audio,input[type=text]{width:100%}.cn{font-size:1.8rem;margin:6px 0}.pinyin{color:#596b60;font-size:1.05rem;margin:4px 0 18px}#feedback{white-space:pre-line}p{margin:10px 0}ol{padding-left:25px}li{margin-bottom:7px}.notice{color:#79501b}[hidden]{display:none!important}a{color:#225840}summary{font-weight:650}
+#scriptList{list-style:none;padding:0}#scriptList li{display:grid;grid-template-columns:115px 1fr;gap:16px;padding:18px;border-radius:10px;background:#f2f6ef;margin-bottom:12px;border-left:4px solid #397759}#scriptList li:nth-child(even){background:#f1f4fa;border-color:#54749b}.speaker{font-weight:750;color:#244d39}.speaker small{display:block;font-weight:400;font-size:.85rem}.spoken{font-size:1.45rem}.spoken .pinyin{font-size:1rem;margin-bottom:0}#recordPanel{position:sticky;top:0;background:#fffef8;padding:14px;border:1px solid #ccd6c8;border-radius:10px;z-index:1}#recordPanel p{font-size:.95rem}@media(max-width:520px){#scriptList li{grid-template-columns:1fr;gap:8px}.speaker small{display:inline;margin-left:8px}}
+</style></head><body><header>Ms. Zhu’s Mandarin Classroom</header><main><small>Integrated Chinese · Lesson 3 · Dialogue 1</small><h1>Dialogue Reading<br>and Dictation</h1><p>生日晚餐 · Birthday dinner</p>
+<section id="part1"><h2>1 · Listen, read and record</h2><p>Listen to the conversation. Drag the audio bar backward or forward to review any part. When you are ready, mark listening complete and read both speakers’ parts and record the whole dialogue in one take. This section is graded for completion. Keep this tab open until you finish.</p><audio controls id="model" src="dialogue.mp3"></audio><button id="listenDone" disabled>I have finished listening</button><p id="listenStatus" role="status"></p><div id="recordPanel"><button id="rec" class="primary">Record whole dialogue</button><p id="recStatus" role="status"></p><audio id="take" controls hidden></audio><button id="acceptTake" disabled>I recorded the whole dialogue · Continue</button></div><h3>Read both parts</h3><ol id="scriptList"></ol></section>
+<section id="part2"><h2>2 · Dictation</h2><p id="lock">Finish listening and record the whole dialogue to unlock dictation.</p><div id="task" hidden><small id="count"></small><p>Listen to your teacher. Type what you hear in Chinese characters. After two incorrect attempts, the Chinese answer will appear. After a third incorrect attempt, pinyin will also appear. Keep correcting your response until it is correct.</p><button id="play" class="primary">Play prompt</button><form id="form"><label for="answer">Your answer</label><input id="answer" type="text" lang="zh-CN" autocomplete="off"><button id="check">Check answer</button></form><p id="feedback" role="status"></p><button id="advance" hidden>Next prompt</button></div></section>
+<section id="receipt" hidden><h2>3 · Turn in your work</h2><form id="nameForm"><label for="studentName">Enter your full name</label><input id="studentName" type="text" autocomplete="name" required maxlength="100"><button class="primary">Create completion card</button></form><div id="completionCard" hidden><h2>✓ Complete</h2><p>Integrated Chinese · Lesson 3 Dialogue 1<br>Dialogue Reading and Dictation</p><p><strong id="completedName"></strong></p><p id="result"></p><p id="completedTime"></p><p id="elapsedTime"></p><p><strong>Take a screenshot of this entire completion card and submit it on Canvas.</strong></p></div></section>
+<details id="setup"><summary>Teacher setup · Dictation answer key</summary><p>With each recording, mark the start and end of one prompt, enter what you read and its pinyin, and save it. Include any repetitions with the same prompt. Add at least one prompt from each track before downloading your class copy.</p>
+<label>Recording <select id="track"><option value="vocabulary">Vocabulary</option><option value="dates">Time &amp; dates</option></select></label><audio controls id="source"></audio><button id="markStart">Set start</button><button id="markEnd">Set end</button><p><label>Start (seconds) <input id="begin" type="number" min="0" value="0" step=".01"></label> <label>End <input id="end" type="number" min="0" step=".01"></label></p><label>Correct answer <input type="text" id="key" lang="zh-CN"></label><label>Pinyin <input type="text" id="keyPinyin" lang="zh-Latn" placeholder="For example, shēngrì"></label><button id="add">Save prompt</button><ol id="keys"></ol><p id="setupStatus" role="status"></p><button id="download" class="primary">Download student activity</button></details>
+</main><footer><a id="offline" href="Lesson-3-1-Teacher.html" download>Download offline teacher copy</a></footer>
+<script id="config" type="application/json">{"student":false,"items":[]}</script><script>
+const template='<!doctype html>'+document.documentElement.outerHTML;
+const $=id=>document.getElementById(id);
+const config=JSON.parse($('config').textContent);
+const tracks={vocabulary:'vocabulary.mp3',dates:'dates.mp3'};
+const titles={vocabulary:'Vocabulary',dates:'Time & dates'};
+const lines=['九月十二号是星期几？','是星期四。','那天是我的生日。','是吗？你今年多大？','十八岁。','我星期四请你吃饭，怎么样？','太好了。谢谢，谢谢。','你喜欢吃中国菜还是美国菜？','我是英国人，可是我喜欢吃中国菜。','好，我们吃中国菜。','星期四几点？','七点半怎么样？','好，星期四晚上见。','再见！'];
+const pinyin = ["Jiǔ yuè shí’èr hào shì xīngqī jǐ?", "Shì xīngqī sì.", "Nà tiān shì wǒ de shēngrì.", "Shì ma? Nǐ jīnnián duō dà?", "Shíbā suì.", "Wǒ xīngqī sì qǐng nǐ chī fàn, zěnmeyàng?", "Tài hǎo le. Xièxie, xièxie.", "Nǐ xǐhuan chī Zhōngguó cài háishi Měiguó cài?", "Wǒ shì Yīngguó rén, kěshì wǒ xǐhuan chī Zhōngguó cài.", "Hǎo, wǒmen chī Zhōngguó cài.", "Xīngqī sì jǐ diǎn?", "Qī diǎn bàn zěnmeyàng?", "Hǎo, xīngqī sì wǎnshang jiàn.", "Zàijiàn!"];
+let incorrectAttempts = 0;
+const speakers=['高文中','白英爱'];
+const startedAt = Date.now();
+let finishedAt = null;
+let clip = null, recordingComplete = false, heard = false, busy = false;
+let recorder = null, question = 0, passed = false;
+let items=config.items.slice();
+if(!config.student){try{items=JSON.parse(localStorage.getItem('l31-dictation-key-v1')||'[]')}catch{}}
+for (const [i, line] of lines.entries()) {
+  const li = document.createElement('li');
+  const speaker = document.createElement('div');
+  speaker.className = 'speaker';
+  speaker.lang = 'zh-CN';
+  speaker.textContent = speakers[i % 2];
+  const speakerPinyin = document.createElement('small');
+  speakerPinyin.lang = 'zh-Latn';
+  speakerPinyin.textContent = ['Gāo Wénzhōng', 'Bái Yīng’ài'][i % 2];
+  speaker.append(speakerPinyin);
+  const words = document.createElement('div');
+  words.className = 'spoken';
+  words.lang = 'zh-CN';
+  words.textContent = line;
+  const pronunciation = document.createElement('p');
+  pronunciation.className = 'pinyin';
+  pronunciation.lang = 'zh-Latn';
+  pronunciation.textContent = pinyin[i];
+  words.append(pronunciation);
+  li.append(speaker, words);
+  $('scriptList').append(li);
+}
+function renderRecording() {
+  $('rec').disabled = !heard || busy || recordingComplete;
+  $('rec').textContent = clip ? 'Record whole dialogue again' : 'Record whole dialogue';
+  $('acceptTake').disabled = !clip || busy || recordingComplete;
+  $('take').hidden = !clip;
+  if (clip && $('take').getAttribute('src') !== clip) $('take').src = clip;
+  $('recStatus').textContent = recordingComplete
+    ? 'Dialogue recording complete.'
+    : clip ? 'Recording saved. Review your take, then confirm you read the whole dialogue.'
+    : 'Read the full dialogue in one continuous recording.';
+  updateGate();
+}
+function updateGate() {
+  const ready = heard && recordingComplete;
+  const available = items.length > 0 && config.student;
+  $('lock').hidden = ready && available;
+  $('lock').textContent = ready
+    ? 'Your teacher needs to prepare the dictation answer key.'
+    : 'Finish listening and record the whole dialogue to unlock dictation.';
+  $('task').hidden = !(ready && available) || question >= items.length;
+}
+$('listenStatus').textContent = 'Play the dialogue, then mark listening complete when ready.';
+$('model').onplay = () => { $('listenDone').disabled = heard; };
+function completeListening() {
+  heard = true;
+  $('listenStatus').textContent = 'Listening complete. Record the whole dialogue in one take.';
+  $('listenDone').disabled = true;
+  renderRecording();
+}
+$('listenDone').onclick = completeListening;
+$('model').onended = completeListening;
+$('acceptTake').onclick = () => {
+  if (!clip || busy || !heard) return;
+  recordingComplete = true;
+  $('take').pause();
+  renderRecording();
+  $('part2').scrollIntoView({behavior: 'smooth'});
+};
+$('rec').onclick = async () => {
+  if (recorder?.state === 'recording') {
+    recorder.stop();
+    $('rec').disabled = true;
+    return;
+  }
+  if (busy || !heard || recordingComplete) return;
+  busy = true;
+  renderRecording();
+  $('model').pause();
+  $('take').pause();
+  $('source').pause();
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({audio: true});
+    recorder = new MediaRecorder(stream);
+    const activeRecorder = recorder;
+    const chunks = [];
+    let failed = false;
+    recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
+    recorder.onerror = () => {
+      failed = true;
+      stream.getTracks().forEach(track => track.stop());
+      busy = false;
+      recorder = null;
+      renderRecording();
+      $('recStatus').textContent = 'Recording failed. Please try again.';
+    };
+    recorder.onstop = () => {
+      stream.getTracks().forEach(track => track.stop());
+      const blob = new Blob(chunks, {type: activeRecorder.mimeType});
+      if (!failed && blob.size) {
+        if (clip) URL.revokeObjectURL(clip);
+        clip = URL.createObjectURL(blob);
+      }
+      recorder = null;
+      busy = false;
+      renderRecording();
+      if (failed || !blob.size) $('recStatus').textContent = 'No recording saved. Please record again.';
+    };
+    recorder.start();
+    $('rec').disabled = false;
+    $('rec').textContent = 'Stop recording';
+    $('recStatus').textContent = 'Recording… Read both parts below, then press Stop recording.';
+  } catch {
+    stream?.getTracks().forEach(track => track.stop());
+    busy = false;
+    recorder = null;
+    renderRecording();
+    $('recStatus').textContent = 'Microphone unavailable. Allow microphone access and try again.';
+  }
+};
+function normalize(s){return s.normalize('NFKC').replace(/[\p{P}\p{Z}\s]/gu,'')}
+let player=null;
+function stopPrompt(){if(player){player.pause();player=null}}
+function showQuestion(){stopPrompt();passed=false;incorrectAttempts=0;$('answer').value='';$('answer').disabled=false;$('check').disabled=false;$('advance').hidden=true;$('feedback').textContent='';if(question>=items.length)return;const item=items[question];$('count').textContent=titles[item.track]+' · '+(question+1)+' / '+items.length}
+$('play').onclick=async()=>{stopPrompt();const item=items[question],audio=new Audio(tracks[item.track]);player=audio;audio.onloadedmetadata=()=>{if(player!==audio)return;audio.currentTime=item.start;audio.play().catch(()=>{$('feedback').textContent='Playback failed. Try again.'})};audio.ontimeupdate=()=>{if(audio.currentTime>=item.end)audio.pause()};audio.load()};
+$('form').onsubmit = event => {
+  event.preventDefault();
+  if (!heard || !recordingComplete || !config.student || passed) return;
+  const response = normalize($('answer').value);
+  if (!response) {
+    $('feedback').textContent = 'Type your answer before checking.';
+    return;
+  }
+  const item = items[question];
+  passed = response === normalize(item.answer);
+  if (passed) {
+    $('feedback').textContent = 'Correct! ' + item.answer;
+  } else {
+    incorrectAttempts++;
+    $('feedback').textContent = incorrectAttempts < 2
+      ? 'Not quite. Listen again and try once more.'
+      : incorrectAttempts === 2
+        ? 'Correct answer · ' + item.answer + '\nType this answer and check again.'
+        : 'Correct answer · ' + item.answer + '\n' + item.pinyin + '\nKeep typing and checking until your answer is correct.';
+    $('answer').focus();
+    $('answer').select();
+  }
+  $('answer').disabled = passed;
+  $('check').disabled = passed;
+  $('advance').hidden = !passed;
+  $('advance').textContent = question + 1 === items.length ? 'Finish' : 'Next prompt';
+};
+$('advance').onclick=()=>{if(!passed)return;question++;showQuestion();if(question===items.length){updateGate();finishedAt = new Date();$('receipt').hidden=false;$('result').textContent='Whole dialogue recorded · '+items.length+' / '+items.length+' dictation prompts correct';$('receipt').scrollIntoView()}};
+$('nameForm').onsubmit = event => {
+  event.preventDefault();
+  const name = $('studentName').value.trim();
+  if (!name || !finishedAt || question !== items.length || !items.length) return;
+  $('completedName').textContent = name;
+  $('completedTime').textContent = 'Completed ' + finishedAt.toLocaleString(undefined, {
+    year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric',
+    minute: '2-digit', second: '2-digit', timeZoneName: 'short'
+  });
+  const seconds = Math.round((finishedAt.getTime() - startedAt) / 1000);
+  $('elapsedTime').textContent = 'Time spent · ' + Math.floor(seconds / 60) + ' min ' + seconds % 60 + ' sec';
+  $('completionCard').hidden = false;
+  $('nameForm').hidden = true;
+  $('completionCard').scrollIntoView({behavior: 'smooth'});
+};
+function resetTrack(){$('source').src=tracks[$('track').value];$('begin').value='0';$('end').value=''}
+function renderKeys(){$('keys').replaceChildren();items.forEach((item,i)=>{const li=document.createElement('li');li.textContent=titles[item.track]+' · '+item.start+'–'+item.end+' s · '+item.answer+' · '+(item.pinyin||'Pinyin needed')+' ';const del=document.createElement('button');del.textContent='Remove';del.onclick=()=>{items.splice(i,1);saveKeys()};li.append(del);$('keys').append(li)});$('download').disabled=items.some(item=>!item.pinyin?.trim())||!Object.keys(tracks).every(track=>items.some(i=>i.track===track))}
+function saveKeys(){items.sort((a,b)=>Object.keys(tracks).indexOf(a.track)-Object.keys(tracks).indexOf(b.track)||a.start-b.start);try{localStorage.setItem('l31-dictation-key-v1',JSON.stringify(items))}catch{}renderKeys()}
+$('track').onchange=resetTrack;$('markStart').onclick=()=>{$('begin').value=$('source').currentTime.toFixed(2)};$('markEnd').onclick=()=>{$('end').value=$('source').currentTime.toFixed(2);$('source').pause()};
+$('add').onclick=()=>{const start=Number($('begin').value),end=Number($('end').value),answer=$('key').value.trim(),pinyin=$('keyPinyin').value.trim(),track=$('track').value;if(!normalize(answer)||!pinyin||!Number.isFinite($('source').duration)||start<0||end<=start||end>$('source').duration+.02){$('setupStatus').textContent='Enter an answer, pinyin, and a valid time range within this recording.';return}if(items.some(x=>x.track===track&&x.start<end&&start<x.end)){$('setupStatus').textContent='This clip overlaps a saved prompt. Adjust its times or remove the earlier prompt.';return}items.push({track,start,end,answer,pinyin});saveKeys();$('begin').value=end;$('end').value='';$('key').value='';$('keyPinyin').value='';$('setupStatus').textContent='Prompt saved.'};
+$('download').onclick=async()=>{try{let html=template;if(!html.includes('src="data:audio/')){for(const file of ['dialogue.mp3','vocabulary.mp3','dates.mp3']){const res=await fetch(file);if(!res.ok)throw Error();const data=await new Promise((resolve,reject)=>{const rd=new FileReader;rd.onload=()=>resolve(rd.result);rd.onerror=reject;res.blob().then(blob=>rd.readAsDataURL(blob),reject)});html=html.replaceAll(file,data)}}const doc=new DOMParser().parseFromString(html,'text/html');doc.getElementById('config').textContent=JSON.stringify({student:true,items}).replaceAll('<','\\u003c');const url=URL.createObjectURL(new Blob(['<!doctype html>'+doc.documentElement.outerHTML],{type:'text/html'}));const a=document.createElement('a');a.href=url;a.download='Lesson-3-1-Student.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}catch{$('setupStatus').textContent='Download the offline teacher copy and export from there.'}};
+$('setup').hidden=config.student;$('offline').hidden=config.student||location.protocol==='file:';if(!config.student){resetTrack();renderKeys()}else showQuestion();renderRecording();
+</script></body></html>

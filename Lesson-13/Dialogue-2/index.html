@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Preview: Lesson 13 Dialogue 2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5eb;color:#183f39;font:17px/1.5 "DM Sans",system-ui,sans-serif}header,main,footer{max-width:940px;margin:auto;padding:18px clamp(16px,4vw,40px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{font-size:14px}header{border-bottom:1px solid #becdc1}header b{font-size:17px}a{color:#235a4b}h1,h2,p{margin:0}h1{font: bold clamp(34px,5vw,53px)/1.18 Georgia,serif;letter-spacing:-.035em}h2{font-size:20px}.hero{border-radius:18px;background:#d9eade;padding:24px 28px;margin-bottom:18px}.hero small{display:block;color:#365d4d;margin-bottom:6px}.hero p{margin-top:9px}.card,details{background:#fffefa;border:1px solid #c9d2c4;border-radius:15px;padding:clamp(16px,3vw,28px);margin-bottom:14px}.prompt{font: bold clamp(25px,3.5vw,35px)/1.2 Georgia,serif;margin:10px 0 18px}.groups{display:grid;grid-template-columns:1fr 1fr;gap:24px}.choices{display:grid;gap:6px;margin-top:8px}button,summary{font:inherit;cursor:pointer}button{border:1px solid #b9cbbd;border-radius:8px;background:#fffefa;color:inherit;padding:8px 14px;text-align:left}button[aria-pressed=true]{background:#daeadf;border:2px solid #24634f;padding:7px 13px}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #2676ad;outline-offset:2px}.primary{background:#195b49;color:white;font-weight:650}.controls{margin-top:16px}.notice{min-height:25px;margin-top:12px}.muted{font-size:14px;color:#53695e}summary{font-weight:bold}table{border-collapse:collapse;width:100%;margin-top:12px}td,th{padding:7px 3px;text-align:left;border-bottom:1px solid #e0e5da}td:last-child,.han{font-size:20px}footer{padding-top:0}@media(max-width:510px){.groups{gap:10px}.hero{padding:18px}table{font-size:14px}}
+button.correct:disabled{background:#daeadf;color:#174e3b;border-color:#24634f}.choices button:disabled{cursor:default}.modes{display:flex;gap:8px;margin-bottom:14px}.modes [aria-pressed=true]{background:#195b49;color:white}.read-word{font-size:clamp(42px,7vw,62px);line-height:1.25;margin:18px 0 4px}.read-help{margin:16px 0 10px}#playback{max-width:100%;margin:6px 0}button:disabled{cursor:default}
+#receipt{border:2px solid #287459;background:#edf7ec}#receipt h2{font-size:34px}#receipt p{margin:8px 0}#student-name{font:inherit;max-width:100%;padding:5px}#counts{margin-bottom:8px}.reference{margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #c9d2c4}.reference audio{width:100%;max-width:520px;margin-top:8px}</style></head><body><header><b>Ms. Zhu's Mandarin Classroom <span lang="zh-CN">祝老师</span></b></header>
+<main><section class="hero"><small>Vocabulary preview · 25 words</small><h1>Preview: Lesson 13 Dialogue 2</h1><p>Answer every vocabulary question correctly and record all 25 words. Screenshot your completion card to turn in your work on Canvas.</p></section>
+<section class="card" id="receipt" hidden aria-label="Completion card">
+<h2>✓ Work complete</h2><p><strong>Preview: Lesson 13 Dialogue 2</strong></p><p>Multiple choice · 25/25 correct<br>Read &amp; record · 15/25 words recorded</p><p id="finished-at"></p>
+<label>Student name <input id="student-name" autocomplete="off" placeholder="Enter your name"></label><p class="muted">Add your name, then submit a screenshot of this card on Canvas.</p></section>
+<p class="muted" id="counts" aria-live="polite"></p><nav class="modes" aria-label="Practice mode"><button id="read-mode" aria-pressed="true">Read &amp; record</button><button id="quiz-mode" disabled aria-pressed="false">Multiple choice</button></nav>
+<section class="card" id="exercise" hidden aria-label="Multiple-choice vocabulary exercise"></section>
+<section class="card" id="reading" aria-label="Read and record">
+<div class="reference"><h2 id="reference-title">Listen to the full vocabulary list</h2>
+<audio id="reference" aria-labelledby="reference-title" controls preload="metadata" src="./vocabulary.mp3"></audio></div>
+<div class="row"><span class="muted" id="reading-progress"></span><label><input type="checkbox" id="show-pinyin" checked> Show pinyin</label></div>
+<h2 class="read-word" id="han" lang="zh-CN"></h2><div id="pronunciation"></div><p id="meaning"></p>
+<p class="read-help">Listen to the example, then record yourself reading the word. Allow microphone access when your browser asks.</p>
+<button id="example">▶ Listen to example</button> <button class="primary" id="record">Record</button>
+<p role="status" class="notice" id="mic-status"></p>
+<audio id="playback" controls hidden aria-label="Listen to your recording"></audio>
+<p class="muted">Recordings stay in this tab until you close or refresh it.</p>
+<div class="row controls"><button id="previous-word">← Previous word</button><button id="next-word">Next word →</button></div>
+</section>
+<section class="card" hidden id="not-known"><h2>Not Known</h2><p>Redo these words after the other quiz questions. Answer correctly on your first try to remove a word.</p><ul id="pending-words"></ul></section>
+<details><summary>Preview the word list</summary><table><thead><tr><th>English</th><th>Pinyin</th><th>Chinese</th></tr></thead><tbody id="list"></tbody></table></details></main>
+<footer><span>Ms. Zhu's Mandarin Classroom <span lang="zh-CN">祝老师</span></span><a id="download" href="./offline.html" download="Lesson-13-Dialogue-2.html">Download offline copy ↓</a></footer>
+<script>
+const words=[
+ [
+  "particle marking past experience",
+  "guo",
+  "过"
+ ],
+ [
+  "Chinatown",
+  "Zhōngguóchéng",
+  "中国城"
+ ],
+ [
+  "town; city",
+  "chéng",
+  "城"
+ ],
+ [
+  "map",
+  "dìtú",
+  "地图"
+ ],
+ [
+  "to take; to get",
+  "ná",
+  "拿"
+ ],
+ [
+  "time; occasion (counts how often)",
+  "cì",
+  "次"
+ ],
+ [
+  "from",
+  "cóng",
+  "从"
+ ],
+ [
+  "straight ahead; continuously",
+  "yìzhí",
+  "一直"
+ ],
+ [
+  "toward",
+  "wǎng",
+  "往"
+ ],
+ [
+  "south",
+  "nán",
+  "南"
+ ],
+ [
+  "intersection",
+  "lùkǒu",
+  "路口"
+ ],
+ [
+  "west",
+  "xī",
+  "西"
+ ],
+ [
+  "to turn",
+  "guǎi",
+  "拐"
+ ],
+ [
+  "hey! (expresses surprise or dissatisfaction)",
+  "āi",
+  "哎"
+ ],
+ [
+  "east",
+  "dōng",
+  "东"
+ ],
+ [
+  "north",
+  "běi",
+  "北"
+ ],
+ [
+  "forward (as in 往___走)",
+  "qián",
+  "前"
+ ],
+ [
+  "traffic light",
+  "hónglǜdēng",
+  "红绿灯"
+ ],
+ [
+  "light; lamp",
+  "dēng",
+  "灯"
+ ],
+ [
+  "right (direction)",
+  "yòu",
+  "右"
+ ],
+ [
+  "left (direction)",
+  "zuǒ",
+  "左"
+ ],
+ [
+  "in front; up ahead",
+  "qiánmian",
+  "前面"
+ ],
+ [
+  "Japanese (language)",
+  "Rìwén",
+  "日文"
+ ],
+ [
+  "Tokyo",
+  "Dōngjīng",
+  "东京"
+ ],
+ [
+  "Japan",
+  "Rìběn",
+  "日本"
+ ]
+];
+const exercise=document.getElementById('exercise');
+document.getElementById('list').innerHTML=words.map(([english,pinyin,han])=>'<tr><td>'+english+'</td><td>'+pinyin+'</td><td lang="zh-CN">'+han+'</td></tr>').join('');
+function shuffled(items){
+ const result=items.slice();
+ for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}
+ return result;
+}
+const directions = [[0,1],[0,2],[1,0],[1,2],[2,0],[2,1]];
+const labels = ['English meaning','pinyin','Chinese characters'];
+let round = [], formats = [], index = 0;
+const missed = new Set();
+const mastered = new Set();
+const errors = new Map();
+const notKnown = new Set();
+let roundLabel = 'Question ';
+
+function start(items) {
+ round = shuffled(items);
+ formats = [];
+ while (formats.length < round.length) formats.push(...shuffled(directions));
+ index = 0;
+ missed.clear();
+ showWord();
+}
+function finish() {
+ const retry = [...missed].filter(word => !notKnown.has(word));
+ if (retry.length || notKnown.size) {
+  roundLabel = retry.length ? 'Retry · Question ' : 'Not Known · Question ';
+  start(retry.length ? retry : [...notKnown]);
+  exercise.querySelector('.prompt').focus();
+  return;
+ }
+ exercise.innerHTML = '<h2>Multiple choice · 25/25 correct</h2><p>Submit a screenshot of your completion card on Canvas.</p>';
+ updateProgress();
+}
+function showWord() {
+ const word = round[index];
+ const [prompt, answer] = formats[index];
+ exercise.innerHTML = '<div class="muted"></div><h2 class="prompt" tabindex="-1"></h2><p class="instruction"></p><div class="choices" role="group"></div><p class="notice" role="status"></p><button class="primary" hidden></button>';
+ exercise.querySelector('.muted').textContent = roundLabel + (index + 1) + ' of ' + round.length;
+ const heading = exercise.querySelector('.prompt');
+ heading.textContent = word[prompt];
+ if (prompt === 2) heading.lang = 'zh-CN';
+ const instruction = 'Choose the correct ' + labels[answer] + '.';
+ exercise.querySelector('.instruction').textContent = instruction;
+ const choices = exercise.querySelector('.choices');
+ choices.setAttribute('aria-label', instruction);
+ const notice = exercise.querySelector('.notice');
+ const next = exercise.querySelector('.primary');
+ const distractors = shuffled(words.filter(other => other !== word)).slice(0, 2);
+ for (const option of shuffled([word, ...distractors])) {
+  const button = document.createElement('button');
+  button.textContent = option[answer];
+  if (answer === 2) button.lang = 'zh-CN';
+  choices.append(button);
+  button.onclick = () => {
+   button.disabled = true;
+   if (option !== word) {
+    missed.add(word);
+    const count = (errors.get(word) || 0) + 1;
+    errors.set(word, count);
+    if (count < 2) {
+     notice.textContent = 'Try again. You will revisit this word in a retry round.';
+     return;
+    }
+    notKnown.add(word);
+    notice.textContent = 'Review in Not Known: ' + [word[2], word[1], word[0]].join(' · ');
+   } else {
+    button.classList.add('correct');
+    if (!missed.has(word)) {
+     mastered.add(word);
+     notKnown.delete(word);
+    }
+    notice.textContent = 'Correct! ' + [word[2], word[1], word[0]].join(' · ');
+   }
+   for (const choice of choices.children) choice.disabled = true;
+   updateProgress();
+   next.textContent = index + 1 < round.length ? 'Next question →' : mastered.size === words.length ? 'Finish quiz' : 'Continue to review →';
+   next.hidden = false;
+   next.focus();
+  };
+ }
+ next.onclick = () => {
+  index++;
+  if (index === round.length) finish();
+  else {
+   showWord();
+   exercise.querySelector('.prompt').focus();
+  }
+ };
+}
+if(location.protocol==='file:'){document.getElementById('download').hidden=true}
+const get = id => document.getElementById(id);
+const clips = new Map();
+let readingIndex = 0;
+let activeTake = null;
+
+let completedAt;
+function updateProgress() {
+ const ready = clips.size === words.length;
+ get('quiz-mode').disabled = !ready;
+ get('counts').textContent = 'Recordings: ' + clips.size + '/25 · Multiple choice: ' + mastered.size + '/25 correct' + (ready ? '' : ' · Record all 25 words to unlock the quiz.');
+ get('not-known').hidden = !notKnown.size || exercise.hidden;
+ get('pending-words').innerHTML = [...notKnown].map(word => '<li>' + word[2] + ' · ' + word[1] + ' · ' + word[0] + '</li>').join('');
+ if (mastered.size !== words.length || clips.size !== words.length || completedAt) return;
+ completedAt = new Date();
+ get('finished-at').textContent = 'Completed ' + completedAt.toLocaleString();
+ get('receipt').hidden = false;
+ get('receipt').scrollIntoView({block: 'center'});
+}
+
+const synth = window.speechSynthesis;
+let currentExample;
+function stopExample() {
+ currentExample = null;
+ if (synth) synth.cancel();
+}
+function playExample() {
+ get('reference').pause();
+ stopExample();
+ get('playback').pause();
+ if (!synth || !window.SpeechSynthesisUtterance) {
+  get('mic-status').textContent = 'Example audio needs a browser with Mandarin speech support.';
+  return;
+ }
+ const han = words[readingIndex][2];
+ const text = han === '过' ? '去过' : han;
+ const utterance = new SpeechSynthesisUtterance(text);
+ const voices = synth.getVoices();
+ const voice = voices.find(v => /^(zh[-_]CN|zh[-_]Hans|cmn)/i.test(v.lang))
+  || voices.find(v => /^zh[-_]TW/i.test(v.lang));
+ if (voice) utterance.voice = voice;
+ utterance.lang = voice?.lang || 'zh-CN';
+ utterance.rate = 0.85;
+ currentExample = utterance;
+ get('mic-status').textContent = 'Example: ' + text;
+ utterance.onerror = () => {
+  if (currentExample === utterance) get('mic-status').textContent = 'Example audio is unavailable. Check that a Mandarin voice is enabled on this device.';
+ };
+ synth.speak(utterance);
+}
+if (synth) synth.getVoices();
+get('example').onclick = playExample;
+get('playback').onplay = () => {
+ stopExample();
+ get('reference').pause();
+};
+get('reference').onplay = () => {
+ if (activeTake) { get('reference').pause(); return; }
+ stopExample();
+ get('playback').pause();
+};
+
+function displayWord() {
+ const [meaning, pinyin, han] = words[readingIndex];
+ get('reading-progress').textContent = 'Word ' + (readingIndex + 1) + ' of ' + words.length;
+ get('han').textContent = han;
+ get('pronunciation').textContent = pinyin;
+ get('meaning').textContent = meaning;
+ const clip = clips.get(readingIndex);
+ const player = get('playback');
+ player.pause();
+ player.removeAttribute('src');
+ if (clip) player.src = clip;
+ player.load();
+ player.hidden = !clip;
+ get('record').textContent = clip ? 'Record again' : 'Record';
+ get('record').disabled = false;
+ get('example').disabled = false;
+ get('previous-word').disabled = readingIndex === 0;
+ get('next-word').disabled = !clip;
+ get('next-word').textContent = readingIndex === words.length - 1 ? 'Continue to multiple choice →' : 'Next word →';
+}
+
+function release(take) {
+ clearTimeout(take.timer);
+ if (take.stream) take.stream.getTracks().forEach(track => track.stop());
+}
+
+function endRecording() {
+ const take = activeTake;
+ if (take?.recorder?.state === 'recording') {
+  get('record').disabled = true;
+  take.recorder.stop();
+ }
+}
+
+function cancelTake() {
+ const take = activeTake;
+ activeTake = null;
+ if (!take) return;
+ if (take.recorder?.state === 'recording') take.recorder.stop();
+ release(take);
+}
+
+function failTake(take, message) {
+ release(take);
+ if (take !== activeTake) return;
+ activeTake = null;
+ displayWord();
+ get('mic-status').textContent = message;
+}
+
+async function recordWord() {
+ if (activeTake) { endRecording(); return; }
+ if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+  get('mic-status').textContent = 'Open the lesson link in Chrome to use microphone recording.';
+  return;
+ }
+ const take = { word: readingIndex, chunks: [] };
+ activeTake = take;
+ get('reference').pause();
+ stopExample();
+ get('example').disabled = true;
+ get('playback').pause();
+ get('playback').hidden = true;
+ get('record').disabled = true;
+ get('previous-word').disabled = true;
+ get('next-word').disabled = true;
+ get('mic-status').textContent = 'Waiting for microphone access…';
+ try {
+  take.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  if (activeTake !== take) { release(take); return; }
+  take.recorder = new MediaRecorder(take.stream);
+  take.recorder.ondataavailable = event => { if (event.data.size) take.chunks.push(event.data); };
+  take.recorder.onerror = () => failTake(take, 'Recording was interrupted. Please try again.');
+  take.recorder.onstop = () => {
+   release(take);
+   if (activeTake !== take) return;
+   activeTake = null;
+   if (take.chunks.length) {
+    const clip = new Blob(take.chunks, { type: take.recorder.mimeType || take.chunks[0].type });
+    const previous = clips.get(take.word);
+    clips.set(take.word, URL.createObjectURL(clip));
+    if (previous) URL.revokeObjectURL(previous);
+   }
+   displayWord();
+   updateProgress();
+   get('mic-status').textContent = take.chunks.length ? 'Ready. Press play to hear yourself.' : 'No audio captured. Try recording again.';
+  };
+  take.recorder.start();
+  take.timer = setTimeout(endRecording, 30000);
+  get('record').textContent = 'Stop recording';
+  get('record').disabled = false;
+  get('mic-status').textContent = 'Recording… Read the word aloud. Recording stops after 30 seconds.';
+ } catch (error) {
+  failTake(take, error.name === 'NotAllowedError' ? 'Microphone access was blocked. Allow the microphone in Chrome’s site settings, then try again.' : 'Could not record. Check that a microphone is connected and try again.');
+ }
+}
+
+function setMode(reading) {
+ get('reference').pause();
+ if (!reading && clips.size < words.length) return;
+ stopExample();
+ cancelTake();
+ get('playback').pause();
+ get('mic-status').textContent = '';
+ exercise.hidden = reading;
+ get('reading').hidden = !reading;
+ get('quiz-mode').setAttribute('aria-pressed', String(!reading));
+ get('read-mode').setAttribute('aria-pressed', String(reading));
+ if (reading) displayWord();
+ updateProgress();
+}
+
+get('read-mode').onclick = () => setMode(true);
+get('quiz-mode').onclick = () => setMode(false);
+get('record').onclick = recordWord;
+get('show-pinyin').onchange = event => { get('pronunciation').hidden = !event.target.checked; };
+function moveWord(step) {
+ stopExample();
+ readingIndex += step;
+ get('mic-status').textContent = '';
+ displayWord();
+}
+get('previous-word').onclick = () => moveWord(-1);
+get('next-word').onclick = () => readingIndex === words.length - 1 ? setMode(false) : moveWord(1);
+window.addEventListener('pagehide', cancelTake);
+
+start(words);
+setMode(true);
+</script></body></html>

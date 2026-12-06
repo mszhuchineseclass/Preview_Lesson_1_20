@@ -3,19 +3,18 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5eb;color:#183f39;font:17px/1.5 "DM Sans",system-ui,sans-serif}header,main,footer{max-width:940px;margin:auto;padding:18px clamp(16px,4vw,40px)}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{font-size:14px}header{border-bottom:1px solid #becdc1}header b{font-size:17px}a{color:#235a4b}h1,h2,p{margin:0}h1{font: bold clamp(34px,5vw,53px)/1.18 Georgia,serif;letter-spacing:-.035em}h2{font-size:20px}.hero{border-radius:18px;background:#d9eade;padding:24px 28px;margin-bottom:18px}.hero small{display:block;color:#365d4d;margin-bottom:6px}.hero p{margin-top:9px}.card,details{background:#fffefa;border:1px solid #c9d2c4;border-radius:15px;padding:clamp(16px,3vw,28px);margin-bottom:14px}.prompt{font: bold clamp(25px,3.5vw,35px)/1.2 Georgia,serif;margin:10px 0 18px}.groups{display:grid;grid-template-columns:1fr 1fr;gap:24px}.choices{display:grid;gap:6px;margin-top:8px}button,summary{font:inherit;cursor:pointer}button{border:1px solid #b9cbbd;border-radius:8px;background:#fffefa;color:inherit;padding:8px 14px;text-align:left}button[aria-pressed=true]{background:#daeadf;border:2px solid #24634f;padding:7px 13px}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #2676ad;outline-offset:2px}.primary{background:#195b49;color:white;font-weight:650}.controls{margin-top:16px}.notice{min-height:25px;margin-top:12px}.muted{font-size:14px;color:#53695e}summary{font-weight:bold}table{border-collapse:collapse;width:100%;margin-top:12px}td,th{padding:7px 3px;text-align:left;border-bottom:1px solid #e0e5da}td:last-child,.han{font-size:20px}footer{padding-top:0}@media(max-width:510px){.groups{gap:10px}.hero{padding:18px}table{font-size:14px}}
 button.correct:disabled{background:#daeadf;color:#174e3b;border-color:#24634f}.choices button:disabled{cursor:default}.modes{display:flex;gap:8px;margin-bottom:14px}.modes [aria-pressed=true]{background:#195b49;color:white}.read-word{font-size:clamp(42px,7vw,62px);line-height:1.25;margin:18px 0 4px}.read-help{margin:16px 0 10px}#playback{max-width:100%;margin:6px 0}button:disabled{cursor:default}
-#receipt{border:2px solid #287459;background:#edf7ec}#receipt h2{font-size:34px}#receipt p{margin:8px 0}#student-name{font:inherit;max-width:100%;padding:5px}#counts{margin-bottom:8px}.reference{margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #c9d2c4}.reference audio{width:100%;max-width:520px;margin-top:8px}#receipt{position:relative;padding-right:clamp(130px,30%,260px)}#receipt .rc-namelab{display:block;font-size:14px;color:#55615a;margin-top:6px}#receipt #student-name{display:block;width:100%;max-width:100%;font:700 clamp(32px,6vw,48px)/1.15 Georgia,'Times New Roman',serif;color:#1f4fa3;border:0;border-bottom:2px dashed #9fb7a8;background:transparent;padding:4px 2px;margin-top:2px}#receipt #student-name:focus{outline:none;border-bottom-color:#1f4fa3}#receipt #student-name::placeholder{color:#9aa9a0;font-weight:400}#receipt .rc-total{font:700 clamp(40px,8vw,60px)/1.1 Georgia,'Times New Roman',serif;color:#c62828;margin:10px 0 0}#receipt .rc-total small{font:600 18px/1 system-ui,sans-serif;color:#55615a;margin-left:10px}.rc-sticker{position:absolute;top:50%;right:clamp(14px,3vw,32px);width:clamp(110px,24%,210px);height:auto;transform:translateY(-50%) rotate(8deg);filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 5px rgba(0,0,0,.25))}@media (prefers-reduced-motion:no-preference){.rc-sticker{animation:stickerpop .55s .2s cubic-bezier(.2,1.6,.4,1) both}}@keyframes stickerpop{from{transform:translateY(-50%) rotate(30deg) scale(.2);opacity:0}to{transform:translateY(-50%) rotate(8deg) scale(1);opacity:1}}@media (max-width:560px){#receipt{padding-right:clamp(16px,3vw,28px)}#receipt h2{padding-right:96px}.rc-sticker{top:10px;width:88px;transform:rotate(8deg)}@keyframes stickerpop{from{transform:rotate(30deg) scale(.2);opacity:0}to{transform:rotate(8deg) scale(1);opacity:1}}}</style></head><body><header><b>Ms. Zhu's Mandarin Classroom <span lang="zh-CN">祝老师</span></b></header>
-<main><section class="hero"><small>Vocabulary preview · 13 words</small><h1>Preview: Lesson 6 Dialogue 2</h1><p>Answer every vocabulary question correctly and record all 13 words. Screenshot your completion card to turn in your work on Canvas.</p></section>
+#receipt{border:2px solid #287459;background:#edf7ec}#receipt h2{font-size:34px}#receipt p{margin:8px 0}#student-name{font:inherit;max-width:100%;padding:5px}#counts{display:none}.reference{margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #c9d2c4}.reference audio{width:100%;max-width:520px;margin-top:8px}#receipt{position:relative;padding-right:clamp(130px,30%,260px)}#receipt .rc-namelab{display:block;font-size:14px;color:#55615a;margin-top:6px}#receipt #student-name{display:block;width:100%;max-width:100%;font:700 clamp(32px,6vw,48px)/1.15 Georgia,'Times New Roman',serif;color:#1f4fa3;border:0;border-bottom:2px dashed #9fb7a8;background:transparent;padding:4px 2px;margin-top:2px}#receipt #student-name:focus{outline:none;border-bottom-color:#1f4fa3}#receipt #student-name::placeholder{color:#9aa9a0;font-weight:400}#receipt .rc-total{font:700 clamp(40px,8vw,60px)/1.1 Georgia,'Times New Roman',serif;color:#c62828;margin:10px 0 0}#receipt .rc-total small{font:600 18px/1 system-ui,sans-serif;color:#55615a;margin-left:10px}.rc-sticker{position:absolute;top:50%;right:clamp(14px,3vw,32px);width:clamp(110px,24%,210px);height:auto;transform:translateY(-50%) rotate(8deg);filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 5px rgba(0,0,0,.25))}@media (prefers-reduced-motion:no-preference){.rc-sticker{animation:stickerpop .55s .2s cubic-bezier(.2,1.6,.4,1) both}}@keyframes stickerpop{from{transform:translateY(-50%) rotate(30deg) scale(.2);opacity:0}to{transform:translateY(-50%) rotate(8deg) scale(1);opacity:1}}@media (max-width:560px){#receipt{padding-right:clamp(16px,3vw,28px)}#receipt h2{padding-right:96px}.rc-sticker{top:10px;width:88px;transform:rotate(8deg)}@keyframes stickerpop{from{transform:rotate(30deg) scale(.2);opacity:0}to{transform:rotate(8deg) scale(1);opacity:1}}}nav.modes{display:flex;gap:4px;border-bottom:3px solid #c9d6cc;margin-bottom:16px}nav.modes button,nav.modes button[aria-pressed=true]{border:0;border-bottom:4px solid transparent;border-radius:10px 10px 0 0;background:transparent;color:#53695e;padding:8px 18px 10px;margin-bottom:-3px;font-weight:650;text-align:center}nav.modes button[aria-pressed=true]{background:#e3efe6;color:#174e3b;border-bottom-color:#195b49}nav.modes button:disabled{opacity:.65}nav.modes .stepn{display:block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:#8a9a90}nav.modes button[aria-pressed=true] .stepn{color:#195b49}nav.modes .lock{display:none;font-size:12px;font-weight:700;color:#b26a00;margin-left:4px}nav.modes button:disabled .lock{display:inline}.hero ol.steps{margin:6px 0 0;padding-left:22px;display:grid;gap:4px}.hero ol.steps b{color:#174e3b}.wordrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 28px;margin:14px 0 10px}.wordrow .read-word{margin:0}.wordinfo{display:grid;gap:4px;min-width:0;border-left:4px solid #c9d6cc;padding:4px 0 4px 18px}#pronunciation{font-size:clamp(26px,4vw,34px);line-height:1.2;font-weight:700;color:#1f4fa3}#meaning{margin:0;font-size:clamp(19px,3vw,24px);line-height:1.3;font-weight:600;color:#8a4b0f}@media (max-width:520px){.wordinfo{border-left:0;padding-left:0}}</style></head><body><header><b>Ms. Zhu's Mandarin Classroom <span lang="zh-CN">祝老师</span></b></header>
+<main><section class="hero"><small>Vocabulary preview · 13 words</small><h1>Preview: Lesson 6 Dialogue 2</h1><ol class="steps"><li><b>Step 1 · Read &amp; record:</b> Listen to the example, then record yourself reading the word. Allow microphone access when your browser asks. Record all 13 words to unlock the quiz.</li><li><b>Step 2 · Multiple choice:</b> Answer every vocabulary question correctly.</li><li>Screenshot your completion card to turn in your work on Canvas.</li></ol></section>
 <section class="card" id="receipt" hidden aria-label="Completion card">
 <h2>✓ Work complete</h2>
 <label class="rc-namelab">Student name <input id="student-name" autocomplete="off" placeholder="Enter your name"></label><p><strong>Preview: Lesson 6 Dialogue 2</strong></p><p class="rc-total">13/13<small>correct</small></p><p>Multiple choice · 13/13 correct<br>Read &amp; record · 15/13 words recorded</p><p id="finished-at"></p><p class="muted">Add your name, then submit a screenshot of this card on Canvas.</p></section>
-<p class="muted" id="counts" aria-live="polite"></p><nav class="modes" aria-label="Practice mode"><button id="read-mode" aria-pressed="true">Read &amp; record</button><button id="quiz-mode" disabled aria-pressed="false">Multiple choice</button></nav>
+<p class="muted" id="counts" aria-live="polite"></p><nav class="modes" aria-label="Steps"><button id="read-mode" aria-pressed="true"><span class="stepn">Step 1</span>Read &amp; record</button><button id="quiz-mode" disabled aria-pressed="false"><span class="stepn">Step 2</span>Multiple choice<span class="lock">locked</span></button></nav>
 <section class="card" id="exercise" hidden aria-label="Multiple-choice vocabulary exercise"></section>
 <section class="card" id="reading" aria-label="Read and record">
 <div class="reference"><h2 id="reference-title">Listen to the full vocabulary list</h2>
 <audio id="reference" aria-labelledby="reference-title" controls preload="metadata" src="./vocabulary.mp3"></audio></div>
 <div class="row"><span class="muted" id="reading-progress"></span><label><input type="checkbox" id="show-pinyin" checked> Show pinyin</label></div>
-<h2 class="read-word" id="han" lang="zh-CN"></h2><div id="pronunciation"></div><p id="meaning"></p>
-<p class="read-help">Listen to the example, then record yourself reading the word. Allow microphone access when your browser asks.</p>
+<div class="wordrow"><h2 class="read-word" id="han" lang="zh-CN"></h2><div class="wordinfo"><div id="pronunciation"></div><p id="meaning"></p></div></div>
 <button id="example">▶ Listen to example</button> <button class="primary" id="record">Record</button>
 <p role="status" class="notice" id="mic-status"></p>
 <audio id="playback" controls hidden aria-label="Listen to your recording"></audio>
@@ -269,6 +268,8 @@ function displayWord() {
 
 function release(take) {
  clearTimeout(take.timer);
+ clearInterval(take.meter);
+ if (take.ac && take.ac.state !== 'closed') { try { take.ac.close(); } catch (e) {} }
  if (take.stream) take.stream.getTracks().forEach(track => track.stop());
 }
 
@@ -302,8 +303,9 @@ async function recordWord() {
   get('mic-status').textContent = 'Open the lesson link in Chrome to use microphone recording.';
   return;
  }
- const take = { word: readingIndex, chunks: [] };
+ const take = { word: readingIndex, chunks: [], voiced: 0, frames: 0 };
  activeTake = take;
+ try { take.ac = new (window.AudioContext || window.webkitAudioContext)(); if (take.ac.resume) take.ac.resume(); } catch (e) { take.ac = null; }
  get('reference').pause();
  stopExample();
  get('example').disabled = true;
@@ -317,13 +319,19 @@ async function recordWord() {
   take.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   if (activeTake !== take) { release(take); return; }
   take.recorder = new MediaRecorder(take.stream);
+  /* voice check: count 50 ms frames that are clearly louder than the room */
+  if (take.ac) { try { const an = take.ac.createAnalyser(); an.fftSize = 1024; take.ac.createMediaStreamSource(take.stream).connect(an); const buf = new Float32Array(an.fftSize); take.levels = [];
+   take.meter = setInterval(() => { an.getFloatTimeDomainData(buf); let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i]; take.levels.push(Math.sqrt(s / buf.length)); take.frames++; }, 50); } catch (e) { take.ac = null; } }
   take.recorder.ondataavailable = event => { if (event.data.size) take.chunks.push(event.data); };
   take.recorder.onerror = () => failTake(take, 'Recording was interrupted. Please try again.');
   take.recorder.onstop = () => {
+   const dur = performance.now() - (take.t0 || 0), metered = !!take.ac && take.ac.state === 'running' && take.frames > 5;
+   if (metered) { const lv = take.levels.slice(4), sorted = lv.slice().sort((x, y) => x - y), floor = sorted[Math.floor(sorted.length * 0.1)] || 0, cut = Math.max(0.02, floor * 3); take.voiced = lv.filter(v => v > cut).length; }
+   const heard = dur >= 600 && (!metered || take.voiced >= 4);
    release(take);
    if (activeTake !== take) return;
    activeTake = null;
-   if (take.chunks.length) {
+   if (take.chunks.length && heard) {
     const clip = new Blob(take.chunks, { type: take.recorder.mimeType || take.chunks[0].type });
     const previous = clips.get(take.word);
     clips.set(take.word, URL.createObjectURL(clip));
@@ -331,9 +339,10 @@ async function recordWord() {
    }
    displayWord();
    updateProgress();
-   get('mic-status').textContent = take.chunks.length ? 'Ready. Press play to hear yourself.' : 'No audio captured. Try recording again.';
+   get('mic-status').textContent = !heard ? 'We didn’t hear you read the word. Press Record and say it out loud, then press Stop.' : take.chunks.length ? 'Ready. Press play to hear yourself.' : 'No audio captured. Try recording again.';
   };
   take.recorder.start();
+  take.t0 = performance.now();
   take.timer = setTimeout(endRecording, 30000);
   get('record').textContent = 'Stop recording';
   get('record').disabled = false;

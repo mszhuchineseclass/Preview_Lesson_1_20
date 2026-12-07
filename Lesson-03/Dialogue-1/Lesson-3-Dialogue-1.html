@@ -461,15 +461,15 @@ window.addEventListener('pagehide', cancelTake);
 
 start(words);
 setMode(true);
-</script><script>/* completion-card sticker (random, no repeats across previews until all 40 are used) */
-(function(){var N=40,rc=document.getElementById('receipt');if(!rc)return;
-function pick(){var t=(rc.querySelector('strong')||{}).textContent||location.pathname,key='zhuPreviewSticker:'+t,n=0;
+</script><script>/* completion-card sticker (random cat, no repeats across previews until all 90 are used) */
+(function(){var N=90,rc=document.getElementById('receipt');if(!rc)return;
+function pick(){var t=(rc.querySelector('strong')||{}).textContent||location.pathname,key='zhuPreviewCat:'+t,n=0;
 try{n=+localStorage.getItem(key)||0}catch(e){}if(n>=1&&n<=N)return n;
-var seen=[];try{seen=JSON.parse(localStorage.getItem('zhuPreviewStickersSeen')||'[]')}catch(e){}
+var seen=[];try{seen=JSON.parse(localStorage.getItem('zhuPreviewCatsSeen')||'[]')}catch(e){}
 var pool=[],k;for(k=1;k<=N;k++)if(seen.indexOf(k)<0)pool.push(k);if(!pool.length){seen=[];for(k=1;k<=N;k++)pool.push(k)}
 n=pool[Math.floor(Math.random()*pool.length)];seen.push(n);
-try{localStorage.setItem(key,String(n));localStorage.setItem('zhuPreviewStickersSeen',JSON.stringify(seen))}catch(e){}return n}
+try{localStorage.setItem(key,String(n));localStorage.setItem('zhuPreviewCatsSeen',JSON.stringify(seen))}catch(e){}return n}
 function show(){if(rc.hidden||rc.querySelector('.rc-sticker'))return;var im=document.createElement('img');im.className='rc-sticker';im.alt='Sticker';
-im.onerror=function(){im.remove()};im.src='../../stickers/p'+('0'+pick()).slice(-2)+'.webp';rc.insertBefore(im,rc.firstChild)}
+im.onerror=function(){im.remove()};im.src='../../stickers/c'+('0'+pick()).slice(-2)+'.webp';rc.insertBefore(im,rc.firstChild)}
 new MutationObserver(show).observe(rc,{attributes:true,attributeFilter:['hidden']});show();})();
 </script></body></html>

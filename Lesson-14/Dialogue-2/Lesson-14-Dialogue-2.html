@@ -377,7 +377,7 @@ async function recordWord() {
   take.recorder.onstop = () => {
    const dur = performance.now() - (take.t0 || 0), metered = !!take.ac && take.ac.state === 'running' && take.frames > 5;
    if (metered) { const lv = take.levels.slice(4), sorted = lv.slice().sort((x, y) => x - y), floor = sorted[Math.floor(sorted.length * 0.1)] || 0, cut = Math.max(0.02, floor * 3); take.voiced = lv.filter(v => v > cut).length; }
-   const heard = dur >= 600 && (!metered || take.voiced >= 4);
+   const heard = true;   /* teacher: no voice check — every recording counts (Dec 7) */
    release(take);
    if (activeTake !== take) return;
    activeTake = null;
